@@ -1,0 +1,48 @@
+                                                   The Jenner System               17:16 Friday, December 18, 2026     1
+
+
+                                                 The AUTOREG Procedure
+                     Dependent Variable   x
+
+                    Ordinary Least Squares Estimates
+
+          SSE                 26.1902206    DFE                                       10
+          MSE                    2.61902    Root MSE                             1.61834
+          SBC                 48.3900913    AIC                                47.420278
+          MAE                 1.19096737    AICC                              48.7536113
+          MAPE                6.39900394    HQC                               47.0612184
+          Durbin-Watson           2.7269    Total R-Square                        0.9555
+
+                        Parameter Estimates
+
+                                              Standard              Approx
+          Variable        DF     Estimate        Error  t Value   Pr > |t|
+          ----------------------------------------------------------------
+          Intercept        1       9.7086       0.9960     9.75     <.0001
+          t                1       1.9829       0.1353    14.65     <.0001
+
+                                                   The Jenner System               17:16 Friday, December 18, 2026     2
+
+PROC GPLOT Output
+Data: WORK.RESULT
+
+Variables: x, t, xcap
+
+         x           t        xcap
+----------  ----------  ----------
+     12.79           1  11.6915384615
+     14.02           2  13.6744405594
+     12.92           3  15.6573426573
+     18.27           4  17.6402447552
+     21.22           5  19.6231468531
+     18.81           6  21.606048951
+     25.73           7  23.588951049
+     26.27           8  25.5718531469
+     26.75           9  27.5547552448
+     28.73          10  29.5376573427
+     31.71          11  31.5205594406
+     33.95          12  33.5034615385
+
+x: N=12, Min=12.79, Max=33.95, Mean=22.5975, Sum=271.17
+t: N=12, Min=1, Max=12, Mean=6.5000, Sum=78
+xcap: N=12, Min=11.691538461538455, Max=33.50346153846153, Mean=22.5975, Sum=271.16999999999985

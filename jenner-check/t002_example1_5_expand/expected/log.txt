@@ -1,0 +1,45 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data example1_5;
+5          input price ;
+6          time=intnx('month','01jan2005'd,_n_-1);
+7          format time date.;
+8          cards;
+14         ;
+
+NOTE: The data set WORK.EXAMPLE1_5 has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15         proc expand data= example1_5 out= example1_6;
+16         id time;
+17         proc print data= example1_5;
+NOTE: The data set WORK.EXAMPLE1_6 has 5 observations and 2 variables.
+NOTE: PROCEDURE EXPAND used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18         proc print data= example1_6;
+
+NOTE: There were 5 observations read from the data set WORK.EXAMPLE1_5.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19         run;
+
+NOTE: There were 5 observations read from the data set WORK.EXAMPLE1_6.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21
+22

@@ -1,0 +1,85 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data a;
+5          y1=0;
+6          y2=0;
+7          y3=0;
+8          a=1;
+9          do t=-10 to 100;
+10         e=rannor(12345);
+11         y1=a*t+e;
+12         y2=y2+e;
+13         y3=y3+a+e;
+14         if t>0 then output ;
+15         end;
+16         data a;
+
+NOTE: The data set WORK.A has 100 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17         set a;
+18         keep t y1 y2 y3;
+19         proc gplot;
+
+NOTE: There were 100 observations read from the data set WORK.A.
+NOTE: The data set WORK.A has 100 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+20         plot y1*t y2*t y3*t ;
+21         symbol c=red i=jion v=none;
+22         data a;
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23         set a;
+24         dify1=dif(y1);
+25         proc arima data=a;
+
+NOTE: There were 100 observations read from the data set WORK.A.
+NOTE: The data set WORK.A has 100 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+26         identify var=dify1;
+27         run;
+28         proc reg data=a;
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29         model y1=t/noint;
+30         output out=out r=r;
+31         proc gplot data=out;
+NOTE: The data set WORK.OUT has 100 observations and 6 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32         plot r*t;
+33         proc arima data=out;
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34         identify var=r;
+35         run;
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,11 @@
+                                                   The Jenner System               17:16 Friday, December 18, 2026     1
+
+                                                 Obs     time    price
+
+                                                  1     JAN05     101
+                                                  2     FEB05      82
+                                                  3     MAR05      66
+                                                  4     APR05      35
+                                                  5     MAY05      31
+                                                  6     JUN05       7
+

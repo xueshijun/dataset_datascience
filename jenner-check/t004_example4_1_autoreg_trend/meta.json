@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_example4_1_autoreg_trend",
+  "source_file": "[]0.[Time Series]应用时间序列分析 第三版/167330+p+应用时间序列分析SAS程序/第四章/example4_1.sas",
+  "source_blob_sha": "1debac5e8a0d7aed8759f2bc398fd2070a7da2d1",
+  "source_commit": "bf50df3b0eed754d9a4a7ccb4d8b010156f323d3",
+  "notes": "script.sas is a byte-identical copy of the source script; data is inline in the script; autoexec only caps input rows."
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_example5_8_arima_diff",
+  "source_file": "[]0.[Time Series]应用时间序列分析 第三版/167330+p+应用时间序列分析SAS程序/第五章/例5.8.sas",
+  "source_blob_sha": "239c5d8f4842e81bd281c608fc510c15e6cffe6c",
+  "source_commit": "bf50df3b0eed754d9a4a7ccb4d8b010156f323d3",
+  "notes": "script.sas is a byte-identical copy of the source script; data is inline in the script; autoexec only caps input rows."
+}
