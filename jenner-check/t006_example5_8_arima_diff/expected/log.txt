@@ -1,0 +1,49 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          goptions vsize=7cm hsize=10cm;
+NOTE: GOPTIONS HSIZE=10cm.
+NOTE: GOPTIONS VSIZE=7cm.
+5          data a;
+6          input year x@@;
+7          dif=dif(x);
+8          cards;
+68         ;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.A has 59 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69         proc gplot;
+70         plot x*year dif*year;
+71         symbol c=black i=join v=square;
+72         proc arima;
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73         identify var=x(1);
+74         estimate p=(1 4) noint;
+75         forecast lead=5 id=year out=out;
+76         proc gplot data=out;
+NOTE: The data set WORK.OUT has 64 observations and 7 variables.
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77         plot x*year=1 forecast*year=2 l95*year=3 u95*year=3/overlay;
+78         symbol1 c=black i=none v=star;
+79         symbol2 c=red i=join v=none;
+80         symbol3 c=green i=join v=none;
+81         run;
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

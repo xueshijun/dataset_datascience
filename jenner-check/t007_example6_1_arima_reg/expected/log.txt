@@ -1,0 +1,73 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4            data example6_1;
+5          input x y@@;
+6          t=_n_;
+7          cards;
+22         ;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.EXAMPLE6_1 has 42 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23         proc gplot data=example6_1;
+24         plot x*t=1 y*t=2/overlay;
+25         symbol1 c=black i=join v=none;
+26         symbol2 c=red i=join v=none w=2 l=2;
+27         proc arima data=example6_1;
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28         identify var=x stationarity=(adf=1);
+29         identify var=y stationarity=(adf=1);
+30         proc reg data= example6_1;
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31         model y=x;
+32         output out=out residual=residual;
+33         proc arima data=out;
+NOTE: The data set WORK.OUT has 42 observations and 4 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34         identify var=residual stationarity=(adf);
+35         proc arima data=example6_1;
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36         identify var=y crosscorr=x;
+37         estimate input=x plot;
+38         forecast lead=5 id=t out=result;
+39         proc gplot data=result;
+NOTE: The data set WORK.RESULT has 42 observations and 7 variables.
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40         plot y*t=1 forecast*t=2 l95*t=3 u95*t=3/overlay;
+41         symbol1 c=black i=none v=star;
+42         symbol2 c=rd i=join v=none;
+43         symbol3 c=green i=join v=none;
+44         run;
+45
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Undefinable color rd mapped to GRAY.

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_example1_5_expand",
+  "source_file": "[]0.[Time Series]应用时间序列分析 第三版/167330+p+应用时间序列分析SAS程序/第一章/example1_5.sas",
+  "source_blob_sha": "aa158436ac83f641f9c2d759556ae753864845fe",
+  "source_commit": "bf50df3b0eed754d9a4a7ccb4d8b010156f323d3",
+  "notes": "script.sas is a byte-identical copy of the source script; data is inline in the script; autoexec only caps input rows."
+}
